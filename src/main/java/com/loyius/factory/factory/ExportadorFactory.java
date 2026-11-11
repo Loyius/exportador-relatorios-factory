@@ -1,7 +1,7 @@
 package com.loyius.factory.factory;
 
 import com.loyius.factory.exception.FormatoNaoSuportadoException;
-import com.loyius.factory.exportador.Exportador;
+import com.loyius.factory.exporter.Exporter;
 import com.loyius.factory.model.FormatoRelatorio;
 import org.springframework.stereotype.Component;
 
@@ -13,18 +13,18 @@ import java.util.Set;
 @Component
 public class ExportadorFactory {
 
-    private final Map<FormatoRelatorio, Exportador> exportadoresPorFormato;
+    private final Map<FormatoRelatorio, Exporter> exportadoresPorFormato;
 
     /**
      * Novos formatos não exigem alteração desta classe: basta criar uma
-     * implementação de {@link Exportador} anotada como bean, pois a factory
+     * implementação de {@link Exporter} anotada como bean, pois a factory
      * descobre todas as implementações via injeção e monta o mapa em tempo
      * de inicialização.
      */
-    public ExportadorFactory(List<Exportador> exportadores) {
-        Map<FormatoRelatorio, Exportador> mapa = new EnumMap<>(FormatoRelatorio.class);
-        for (Exportador exportador : exportadores) {
-            Exportador existente = mapa.putIfAbsent(exportador.formato(), exportador);
+    public ExportadorFactory(List<Exporter> exportadores) {
+        Map<FormatoRelatorio, Exporter> mapa = new EnumMap<>(FormatoRelatorio.class);
+        for (Exporter exportador : exportadores) {
+            Exporter existente = mapa.putIfAbsent(exportador.formato(), exportador);
             if (existente != null) {
                 throw new IllegalStateException(
                         "Formato duplicado ao registrar exportadores: " + exportador.formato());
@@ -33,8 +33,8 @@ public class ExportadorFactory {
         this.exportadoresPorFormato = mapa;
     }
 
-    public Exportador criar(FormatoRelatorio formato) {
-        Exportador exportador = exportadoresPorFormato.get(formato);
+    public Exporter criar(FormatoRelatorio formato) {
+        Exporter exportador = exportadoresPorFormato.get(formato);
         if (exportador == null) {
             throw new FormatoNaoSuportadoException(formato);
         }

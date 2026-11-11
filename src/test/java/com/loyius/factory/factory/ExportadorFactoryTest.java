@@ -2,7 +2,7 @@ package com.loyius.factory.factory;
 
 import com.loyius.factory.dto.VendaDTO;
 import com.loyius.factory.exception.FormatoNaoSuportadoException;
-import com.loyius.factory.exportador.Exportador;
+import com.loyius.factory.exporter.Exporter;
 import com.loyius.factory.model.FormatoRelatorio;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ExportadorFactoryTest {
 
-    private static class FakeExportador implements Exportador {
+    private static class FakeExportador implements Exporter {
 
         private final FormatoRelatorio formato;
 
@@ -51,7 +51,7 @@ class ExportadorFactoryTest {
         FakeExportador fakePdf = new FakeExportador(FormatoRelatorio.PDF);
         ExportadorFactory factory = new ExportadorFactory(List.of(fakeCsv, fakePdf));
 
-        Exportador resultado = factory.criar(FormatoRelatorio.CSV);
+        Exporter resultado = factory.criar(FormatoRelatorio.CSV);
 
         assertSame(fakeCsv, resultado);
     }
@@ -65,7 +65,7 @@ class ExportadorFactoryTest {
 
     @Test
     void deveLancarExcecaoParaFormatosDuplicadosNaConstrucao() {
-        List<Exportador> exportadores = List.of(
+        List<Exporter> exportadores = List.of(
                 new FakeExportador(FormatoRelatorio.CSV),
                 new FakeExportador(FormatoRelatorio.CSV)
         );

@@ -1,11 +1,11 @@
-package com.loyius.factory.exportador;
+package com.loyius.factory.exporter;
 
 import com.loyius.factory.dto.VendaDTO;
 import com.loyius.factory.model.FormatoRelatorio;
 
 import java.util.List;
 
-public interface Exportador {
+public interface Exporter {
 
     FormatoRelatorio formato();
 
