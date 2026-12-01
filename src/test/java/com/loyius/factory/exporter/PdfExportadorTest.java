@@ -48,4 +48,20 @@ class PdfExportadorTest {
         assertEquals("application/pdf", exporter.contentType());
         assertEquals("pdf", exporter.extensao());
     }
+
+    @Test
+    void deveDividirEmMultiplasPaginasQuandoExcedeLimitePorPagina() {
+        List<VendaDTO> vendas = new java.util.ArrayList<>();
+        for (int i = 0; i < 120; i++) {
+            vendas.add(new VendaDTO("Produto " + i, 1, new BigDecimal("10.00"), LocalDate.of(2026, 1, 1), "Vendedor"));
+        }
+
+        String conteudo = new String(exporter.exportar(vendas), StandardCharsets.ISO_8859_1);
+
+        int quantidadePaginas = conteudo.split("/Type /Page ", -1).length - 1;
+        assertTrue(quantidadePaginas >= 2, "esperava mais de uma página para 120 vendas");
+        assertTrue(conteudo.contains("/Count " + quantidadePaginas));
+        assertTrue(conteudo.contains("Produto 0"));
+        assertTrue(conteudo.contains("Produto 119"));
+    }
 }
