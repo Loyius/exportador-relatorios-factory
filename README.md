@@ -1,4 +1,4 @@
-# Factory — Exportação de Relatórios de Vendas
+# Factory - Exportação de Relatórios de Vendas
 
 Estudo do padrão de projeto **Factory** aplicado a um cenário realista: exportar relatórios de vendas em múltiplos formatos (CSV, XLSX, PDF) sem que o código cliente precise conhecer as implementações concretas de cada exportador.
 
